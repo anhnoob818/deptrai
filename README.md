@@ -1,54 +1,29 @@
-# BandNine — All-in-One IELTS Study Hub
+# IELTS 8.0 • Obsidian Forge ULTRA (AI Adaptive 0 → 8.0 Edition)
 
-An interactive, zero-dependency **IELTS Preparation & Practice Web App** built for **GitHub Pages**. Practice all four IELTS skills in one place with official band score conversions, timed writing practice, speaking cue cards with prep/talk timers and optional voice playback, Band 8+ academic flashcards, and a Cambridge-style reading mini-test.
+Hệ sinh thái tự học **IELTS từ chưa biết trình độ (0 / Mất gốc) lên Band 8.0+** tích hợp AI toàn diện, kết hợp cơ chế game hóa **Tu Tiên (Cultivation RPG)**, kho giao diện kính mờ **Anime & Phong cảnh**, phòng tĩnh tâm âm thanh **Offline Web Audio**, và **Phòng Thi Máy Tính IELTS CBT 40 Câu Chuẩn Thi Thật**.
 
-## Key Features
+## Nâng Cấp Đột Phá Trong Bản ULTRA
 
-- **Official IELTS Band Score Calculator**
-  - Supports both **Academic** and **General Training** reading conversion tables (`0–40` raw scores → `0.0–9.0` bands).
-  - Exact IELTS 4-skill rounding rules (`.25` → `.5`, `.75` → next whole band) + CEFR level mapping (`B1`–`C2`).
-  - Detailed **Writing & Speaking Criteria Estimator** across all 4 official rubric descriptors.
-  - Persistent score history log saved locally in your browser.
-- **Writing Studio (Task 1 & Task 2)**
-  - Dedicated **20-minute (150+ words)** and **40-minute (250+ words)** exam timers with audio completion alert.
-  - Curated prompt bank across major IELTS topics with collapsible **Band 8.5 Structural Outlines & Collocations**.
-  - Live word, sentence, and paragraph counters, academic linker detection, lexical diversity stats, auto-save, and `.txt` export.
-- **Speaking Simulator & Cue Cards (Parts 1, 2 & 3)**
-  - Authentic **1-minute Preparation Timer** (with scratchpad notes) + **2-minute Speaking Timer** ring.
-  - Optional in-browser **Voice Recorder & Playback** (`MediaRecorder` API) to self-evaluate fluency and pronunciation.
-  - High-scoring idioms, discourse markers, and follow-up Part 3 discussion questions.
-- **Band 8+ Academic Vocabulary Deck & Quiz**
-  - 36 high-impact academic words & collocations grouped by IELTS themes (*Environment, Technology, Education, Society, Health, Linkers*).
-  - 3D flip flashcards with keyboard shortcuts (`Space`, `←`, `→`, `M`), Web Speech pronunciation, mastery tracking, and an active **4-Choice Quiz Mode**.
-- **Academic Reading Mini-Test**
-  - Timed passage with **True / False / Not Given** & **Multiple Choice** questions, instant grading, and paragraph-referenced explanations.
-- **Dark & Light Academic Theme**
-  - Comfortable editorial light paper theme and low-glare night mode, with all progress persisted via `localStorage`.
+1. **Bài Chẩn Đoán Thích Ứng Đa Tầng (Adaptive CAT 0 → 8.0)**
+   - Tự động tăng/giảm độ khó qua 6 bậc ngữ pháp & từ vựng (Band `3.5` → `8.5`), kiểm tra Listening 3 tầng, Reading 3 tầng, cùng phần Writing & Speaking linh hoạt cho cả người mất gốc lẫn thí sinh 6.5+.
+   - **Giám khảo AI** chấm trực tiếp bài viết/giọng nói đầu vào, tìm "tử huyệt" gốc rễ và sinh **Phác Đồ 4 Chặng Cá Nhân Hóa** lên Band 8.0.
+2. **AI Điều Phối Nhiệm Vụ Hàng Ngày (Autonomous Daily GPS)**
+   - Đọc chỉ số 4 kỹ năng (`L / R / W / S`), thẻ SRS đến hạn và **Sổ Nợ Lỗi Sai** để tự động giao 3 nhiệm vụ ưu tiên cao nhất mỗi ngày — mở web lên là biết ngay cần học gì.
+3. **Tháp Xây Gốc 0 → 8.0 (Foundation-to-8.0 Accelerator)**
+   - **Bảng 44 Âm IPA Tương Tác:** Chú thích khẩu hình tiếng Việt, khoanh đỏ các âm người Việt hay sai nhất (`/θ/`, `/ð/`, `/ʃ/`, `/ʒ/`, `-s`, `-ed`), chấm đọc thử qua Micro và bài tập Minimal Pairs cùng AI.
+   - **12 Bậc Thang Ngữ Pháp Vàng (`Band 4.0 → 6.5 → 8.0+`):** Từ câu đơn SVO tới Đảo ngữ, Danh từ hóa, Mệnh đề phân từ, Hedging kèm ô tự đặt câu để AI chấm tại chỗ.
+   - **Lò Đúc Ý Tưởng (Việt / Tiếng Anh đơn giản → 3 Bậc `Band 5.5 • 7.0 • 8.0+`).**
+4. **Tích Hợp AI Thực Chiến Đa Mô Hình (Gemini 4 Interactions API + Groq + Worker Proxy)**
+   - Hỗ trợ chuẩn **Google Gemini 4 (`gemini-4-hydrogen`, `gemini-4-carbon`, `gemini-3.5-flash-lite`)** qua `v1beta/interactions` với SSE Streaming thời gian thực, cùng các cổng OpenAI / Groq / Cloudflare Worker Proxy.
+   - **Writing 5 Bước Inline Diff Thật:** Phân tích bẫy đúng đề đang chọn, chấm 4 tiêu chí và sửa từng câu `<del>bản gốc</del> → <ins>bản Band 8.0+</ins>`, trích xuất Collocation C1 lưu thẳng vào SRS.
+   - **Speaking Natural Upgrade → Phòng Shadowing:** Đo WPM, đếm từ đệm, nâng cấp câu nói thật của bạn lên Band 8.0+ có ngắt nhịp thở `/` và nạp 1 chạm sang Phòng Shadowing để đọc đuổi.
+   - **Trợ Lý Nổi AI Co-Pilot (`🤖`):** Nhận diện ngữ cảnh màn hình đang mở (câu hỏi CBT đang làm, đoạn văn vừa bôi đen, bài luận đang viết) để gợi ý tư duy không lộ đáp án.
+   - **Từ Điển Ngữ Cảnh Phím `T` & AI Mổ Xẻ Đề CBT 40 Câu:** Tra IPA + giải nghĩa theo đúng đoạn văn bài đọc + lưu 1 chạm vào SRS; tự động mổ xẻ mô hình bẫy Cambridge sau khi nộp bài.
 
-## Project Structure
+## Cấu Trúc Tệp Trên GitHub Pages
 
-```text
-├── index.html    # Main application layout & accessible UI sections
-├── styles.css    # Responsive editorial styling, dark mode & 3D card animations
-├── data.js       # Curated IELTS prompts, cue cards, vocabulary & reading test
-├── app.js        # Calculators, timers, lexical analyzer, audio & state persistence
-├── favicon.svg   # Application icon
-└── README.md     # Project documentation
-```
-
-## Running Locally
-
-No build step or package installation is needed. Open `index.html` directly in any modern browser, or serve locally with Python:
-
-```bash
-python -m http.server 8000
-```
-
-Then visit `http://localhost:8000`.
-
-## Deploying on GitHub Pages
-
-1. Push all files to the root of a GitHub repository (`main` branch).
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch** → Branch: `main` / `(root)` → **Save**.
-4. Your IELTS Study Hub will be live at `https://<your-username>.github.io/<repo-name>/`.
+- `index.html` — Giao diện chính, kho đề CBT 40 câu, biểu đồ SVG Task 1 & hệ thống Tu Tiên
+- `ultra-upgrade.css` — Giao diện nâng cấp cho CAT Diagnostic, Tháp Xây Gốc & AI GPS
+- `ultra-upgrade.js` — Lõi Gemini 4 Streaming, Chẩn đoán CAT 0→8.0 & toàn bộ mô-đun AI thực chiến
+- `favicon.svg` — Biểu tượng ứng dụng
+- `README.md` — Tài liệu hướng dẫn

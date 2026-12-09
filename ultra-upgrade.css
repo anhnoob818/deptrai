@@ -1,0 +1,215 @@
+/* ==========================================================================
+   IELTS 8.0 • OBSIDIAN FORGE ULTRA — AI ADAPTIVE 0 → 8.0 UPGRADE STYLES
+   ========================================================================== */
+
+/* AI Connection Status & Quick-Connect Strip */
+.ultra-ai-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.14), rgba(223, 177, 75, 0.12));
+  border: 1px solid rgba(167, 139, 250, 0.36);
+  font-size: 12px;
+}
+.ultra-ai-strip.connected {
+  background: linear-gradient(135deg, rgba(34, 197, 139, 0.12), rgba(167, 139, 250, 0.08));
+  border-color: rgba(34, 197, 139, 0.36);
+}
+.ultra-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--crimson);
+  display: inline-block;
+  flex-shrink: 0;
+}
+.ultra-dot.ok {
+  background: var(--jade);
+  box-shadow: 0 0 8px rgba(34, 197, 139, 0.7);
+}
+
+/* AI Daily GPS Mission Director Card */
+.ultra-gps-card {
+  background: linear-gradient(145deg, rgba(18, 18, 24, 0.94), rgba(26, 22, 38, 0.92));
+  border: 1px solid rgba(223, 177, 75, 0.42);
+  border-radius: 18px;
+  padding: 15px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+html[data-theme="light-eye"] .ultra-gps-card {
+  background: linear-gradient(145deg, #ffffff, #f6f3eb);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+}
+.ultra-phase-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(223, 177, 75, 0.11);
+  border: 1px solid rgba(223, 177, 75, 0.28);
+}
+.ultra-mission-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  transition: border-color 0.16s ease, transform 0.12s ease;
+}
+.ultra-mission-item:hover {
+  border-color: rgba(34, 197, 139, 0.45);
+}
+.ultra-mission-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--gold-dim);
+  color: var(--gold);
+  font-weight: 800;
+  font-size: 11.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Adaptive CAT 0 -> 8.0 Diagnostic Staircase UI */
+.cat-stair-track {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  margin: 6px 0;
+}
+.cat-stair-step {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  transition: all 0.2s ease;
+}
+.cat-stair-step.passed {
+  background: var(--jade);
+  border-color: var(--jade);
+}
+.cat-stair-step.current {
+  background: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 0 10px rgba(223, 177, 75, 0.5);
+}
+.cat-opt-btn {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start !important;
+  padding: 11px 13px !important;
+  font-size: 13.5px !important;
+  line-height: 1.45;
+}
+.cat-opt-btn:hover {
+  border-color: var(--gold);
+}
+.cat-skip-btn {
+  border-style: dashed !important;
+  color: var(--muted) !important;
+}
+
+/* Foundation Tower Modal (Tháp Xây Gốc 0 -> 8.0: 44 IPA + 12 Grammar Ladders + Thought Forger) */
+#ultraFoundationModal .modal-card {
+  max-width: 680px;
+  width: 100%;
+}
+.ipa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  gap: 7px;
+}
+.ipa-tile {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.ipa-tile:hover,
+.ipa-tile.active {
+  border-color: var(--gold);
+  background: var(--gold-dim);
+  transform: translateY(-1px);
+}
+.ipa-sym {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--gold);
+}
+.ipa-ex {
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.ipa-tile.trap-vn {
+  border-color: rgba(229, 72, 77, 0.35);
+}
+
+/* 12 Golden Grammar Ladders */
+.grammar-ladder-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 13px;
+}
+.ladder-tier {
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+.ladder-b4 {
+  background: rgba(148, 163, 184, 0.1);
+  border-left: 3px solid var(--muted);
+}
+.ladder-b65 {
+  background: rgba(223, 177, 75, 0.1);
+  border-left: 3px solid var(--gold);
+}
+.ladder-b8 {
+  background: rgba(34, 197, 139, 0.11);
+  border-left: 3px solid var(--jade);
+}
+
+/* Study Buddy Context Pill & Chat Stream */
+.buddy-ctx-banner {
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--violet-dim);
+  border: 1px solid rgba(167, 139, 250, 0.32);
+  font-size: 11.5px;
+  color: var(--violet);
+  font-weight: 700;
+}
+.ultra-chip-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 99px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.ultra-chip-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--gold-dim);
+}

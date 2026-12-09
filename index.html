@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BandNine — All-in-One IELTS Study Hub</title>
+  <meta name="description" content="Interactive IELTS preparation hub featuring an official Band Score Calculator, timed Writing Task 1 & 2 Studio, Speaking Cue Cards with recorder, Band 8+ Academic Vocabulary flashcards, and a Reading Mini-Test." />
+  <meta property="og:title" content="BandNine — All-in-One IELTS Study Hub" />
+  <meta property="og:description" content="Practice IELTS Listening, Reading, Writing, and Speaking with official band conversions, exam timers, cue cards, and Band 8+ academic vocabulary." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#overview" class="brand" id="brand-home-link" aria-label="BandNine IELTS Study Hub Home">
+        <img src="./favicon.svg" alt="" class="brand-logo" width="36" height="36" />
+        <div class="brand-text">
+          <span class="brand-title">BandNine</span>
+          <span class="brand-subtitle">IELTS Study Hub</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Study Modules">
+        <button type="button" class="nav-tab active" data-tab="overview">Overview</button>
+        <button type="button" class="nav-tab" data-tab="calculator">Band Calculator</button>
+        <button type="button" class="nav-tab" data-tab="writing">Writing Studio</button>
+        <button type="button" class="nav-tab" data-tab="speaking">Speaking Cards</button>
+        <button type="button" class="nav-tab" data-tab="vocab">Vocab Deck</button>
+        <button type="button" class="nav-tab" data-tab="reading">Mini Reading</button>
+      </nav>
+
+      <div class="header-actions">
+        <label class="target-pill" for="target-band-select" title="Set your personal IELTS target score">
+          <span class="target-pill-label">Target</span>
+          <select id="target-band-select" aria-label="Target IELTS Band">
+            <option value="6.0">6.0</option>
+            <option value="6.5">6.5</option>
+            <option value="7.0">7.0</option>
+            <option value="7.5" selected>7.5</option>
+            <option value="8.0">8.0</option>
+            <option value="8.5">8.5</option>
+            <option value="9.0">9.0</option>
+          </select>
+        </label>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Toggle dark mode" title="Switch light/dark theme">
+          <svg id="theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="theme-icon-sun" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== 1. OVERVIEW PANEL ==================== -->
+    <section id="panel-overview" class="tab-panel active" aria-labelledby="overview-heading">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <div class="eyebrow-badge">Academic &amp; General Training Prep</div>
+          <h1 id="overview-heading" class="hero-title">Master every IELTS skill with structured, timed practice.</h1>
+          <p class="hero-lead">
+            Calculate official raw-to-band scores, compose timed Task 1 &amp; Task 2 responses with live lexical analytics, rehearse Part 2 cue cards with prep timers, and internalize Band 8+ academic collocations.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary module-launch-btn" data-goto="writing">Start Timed Writing</button>
+            <button type="button" class="btn btn-secondary module-launch-btn" data-goto="calculator">Calculate My Band</button>
+            <button type="button" class="btn btn-ghost module-launch-btn" data-goto="vocab">Practice Flashcards</button>
+          </div>
+        </div>
+
+        <!-- Word of the Day Spotlight -->
+        <aside class="spotlight-card" aria-label="Band 8+ Word Spotlight">
+          <div class="spotlight-top">
+            <span class="chip chip-teal">Band 8+ Lexis Spotlight</span>
+            <div class="spotlight-controls">
+              <button type="button" class="mini-icon-btn" id="wotd-speak-btn" title="Pronounce word" aria-label="Pronounce spotlight word">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+              </button>
+              <button type="button" class="mini-icon-btn" id="wotd-shuffle-btn" title="Next random word" aria-label="Shuffle spotlight word">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+              </button>
+            </div>
+          </div>
+          <div class="wotd-header">
+            <h2 id="wotd-word" class="wotd-word">Mitigate</h2>
+            <span id="wotd-ipa" class="wotd-ipa">/ˈmɪtɪɡeɪt/</span>
+          </div>
+          <div class="wotd-meta">
+            <span id="wotd-pos" class="chip chip-subtle">Verb</span>
+            <span id="wotd-band" class="chip chip-navy">Band 8.0</span>
+          </div>
+          <p id="wotd-def" class="wotd-def">Make something harmful, unpleasant, or severe less intense.</p>
+          <blockquote id="wotd-example" class="wotd-example">
+            “Expanding urban tree canopies can significantly mitigate the urban heat-island effect during summer heatwaves.”
+          </blockquote>
+        </aside>
+      </div>
+
+      <!-- Study Progress Snapshot -->
+      <div class="stats-bar" aria-label="Your Study Progress">
+        <div class="stat-tile">
+          <span class="stat-label">Estimated Band</span>
+          <strong class="stat-value mono" id="stat-overall-band">7.0</strong>
+          <span class="stat-sub" id="stat-target-gap">Target: 7.5</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Active Draft Words</span>
+          <strong class="stat-value mono" id="stat-words-written">0</strong>
+          <span class="stat-sub">Saved locally in Studio</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Vocab Mastered</span>
+          <strong class="stat-value mono" id="stat-vocab-mastered">0 / 36</strong>
+          <span class="stat-sub">Academic collocations</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Speaking Rehearsed</span>
+          <strong class="stat-value mono" id="stat-cards-practiced">0 / 8</strong>
+          <span class="stat-sub">Parts 1, 2 &amp; 3</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Mini Reading</span>
+          <strong class="stat-value mono" id="stat-reading-score">-- / 6</strong>
+          <span class="stat-sub">T/F/NG &amp; Multiple Choice</span>
+        </div>
+      </div>
+
+      <!-- Module Quick-Launch Cards -->
+      <div class="section-header-row">
+        <h2 class="section-title">Interactive Study Modules</h2>
+        <button type="button" class="text-link-btn" id="reset-all-progress-btn">Reset saved local data</button>
+      </div>
+
+      <div class="modules-grid">
+        <article class="module-card">
+          <div class="module-icon navy-tint">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="10" y2="10"></line><line x1="14" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="10" y2="14"></line><line x1="14" y1="14" x2="16" y2="14"></line><line x1="8" y1="18" x2="16" y2="18"></line></svg>
+          </div>
+          <h3>Official Band Score Calculator</h3>
+          <p>Convert raw Listening and Reading scores (0–40) for Academic or General Training, estimate Writing &amp; Speaking sub-criteria, and log mock test trends.</p>
+          <button type="button" class="btn btn-outline module-launch-btn" data-goto="calculator">Open Calculator →</button>
+        </article>
+
+        <article class="module-card">
+          <div class="module-icon teal-tint">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+          </div>
+          <h3>Writing Task 1 &amp; 2 Studio</h3>
+          <p>Practice under real 20- and 40-minute countdowns with live word targets, cohesive device detection, repetition warnings, and Band 8.5 essay blueprints.</p>
+          <button type="button" class="btn btn-outline module-launch-btn" data-goto="writing">Launch Studio →</button>
+        </article>
+
+        <article class="module-card">
+          <div class="module-icon amber-tint">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+          </div>
+          <h3>Speaking Cue Cards &amp; Recorder</h3>
+          <p>Simulate Part 2 with a 1-minute prep scratchpad that flows directly into a 2-minute speaking ring, plus optional microphone playback and Part 3 prompts.</p>
+          <button type="button" class="btn btn-outline module-launch-btn" data-goto="speaking">Practice Speaking →</button>
+        </article>
+
+        <article class="module-card">
+          <div class="module-icon indigo-tint">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          </div>
+          <h3>Band 8+ Vocabulary &amp; Quiz</h3>
+          <p>Flip 3D flashcards covering 36 high-leverage academic words with audio pronunciation, collocations, and an active 4-choice retention quiz.</p>
+          <button type="button" class="btn btn-outline module-launch-btn" data-goto="vocab">Study Vocabulary →</button>
+        </article>
+
+        <article class="module-card">
+          <div class="module-icon emerald-tint">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+          </div>
+          <h3>Academic Reading Mini-Test</h3>
+          <p>Sharpen True / False / Not Given precision on an authentic multi-paragraph passage with a 15-minute timer and detailed paragraph citations.</p>
+          <button type="button" class="btn btn-outline module-launch-btn" data-goto="reading">Take Mini-Test →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 2. BAND CALCULATOR PANEL ==================== -->
+    <section id="panel-calculator" class="tab-panel" aria-labelledby="calc-heading">
+      <div class="panel-header">
+        <div>
+          <h1 id="calc-heading" class="panel-title">Official IELTS Band Score Calculator</h1>
+          <p class="panel-subtitle">Exact 40-question raw score conversions and official nearest-0.5 overall band rounding.</p>
+        </div>
+        <div class="segmented-control" role="group" aria-label="IELTS Test Module">
+          <button type="button" class="seg-btn calc-module-btn active" data-module="academic">Academic</button>
+          <button type="button" class="seg-btn calc-module-btn" data-module="general">General Training</button>
+        </div>
+      </div>
+
+      <div class="calc-layout">
+        <div class="calc-inputs-col">
+          <!-- Listening Card -->
+          <div class="surface-card skill-input-card">
+            <div class="skill-row-head">
+              <div>
+                <h2 class="skill-name">Listening</h2>
+                <span class="skill-caption">40 questions • Identical scale for Academic &amp; GT</span>
+              </div>
+              <div class="band-pill-group">
+                <label class="sr-only" for="calc-listening-band">Listening Band</label>
+                <select id="calc-listening-band" class="band-select mono"></select>
+              </div>
+            </div>
+            <div class="slider-row">
+              <label for="calc-listening-raw" class="raw-label">Correct Answers: <strong id="calc-listening-raw-val" class="mono">32</strong> / 40</label>
+              <input type="range" id="calc-listening-raw" min="0" max="40" value="32" class="range-slider" />
+            </div>
+          </div>
+
+          <!-- Reading Card -->
+          <div class="surface-card skill-input-card">
+            <div class="skill-row-head">
+              <div>
+                <div class="title-with-chip">
+                  <h2 class="skill-name">Reading</h2>
+                  <span id="calc-reading-table-label" class="chip chip-subtle">Academic Table</span>
+                </div>
+                <span class="skill-caption">40 questions • Scale adjusts between Academic &amp; General Training</span>
+              </div>
+              <div class="band-pill-group">
+                <label class="sr-only" for="calc-reading-band">Reading Band</label>
+                <select id="calc-reading-band" class="band-select mono"></select>
+              </div>
+            </div>
+            <div class="slider-row">
+              <label for="calc-reading-raw" class="raw-label">Correct Answers: <strong id="calc-reading-raw-val" class="mono">33</strong> / 40</label>
+              <input type="range" id="calc-reading-raw" min="0" max="40" value="33" class="range-slider" />
+            </div>
+          </div>
+
+          <!-- Writing Card -->
+          <div class="surface-card skill-input-card">
+            <div class="skill-row-head">
+              <div>
+                <h2 class="skill-name">Writing</h2>
+                <span class="skill-caption">Task 1 (1/3 weight) &amp; Task 2 (2/3 weight)</span>
+              </div>
+              <div class="band-pill-group">
+                <label class="sr-only" for="calc-writing-band">Writing Band</label>
+                <select id="calc-writing-band" class="band-select mono"></select>
+              </div>
+            </div>
+            <button type="button" class="rubric-toggle-btn" id="writing-rubric-toggle" aria-expanded="false">
+              <span>Estimate from 4 official Writing criteria</span>
+              <span class="chevron">▾</span>
+            </button>
+            <div id="writing-rubric-box" class="rubric-grid hidden">
+              <label>Task Response (TR)
+                <select id="wr-ta" class="sub-band-select mono"></select>
+              </label>
+              <label>Coherence &amp; Cohesion (CC)
+                <select id="wr-cc" class="sub-band-select mono"></select>
+              </label>
+              <label>Lexical Resource (LR)
+                <select id="wr-lr" class="sub-band-select mono"></select>
+              </label>
+              <label>Grammar Range &amp; Accuracy (GRA)
+                <select id="wr-gra" class="sub-band-select mono"></select>
+              </label>
+            </div>
+          </div>
+
+          <!-- Speaking Card -->
+          <div class="surface-card skill-input-card">
+            <div class="skill-row-head">
+              <div>
+                <h2 class="skill-name">Speaking</h2>
+                <span class="skill-caption">11–14 minute face-to-face interview across Parts 1–3</span>
+              </div>
+              <div class="band-pill-group">
+                <label class="sr-only" for="calc-speaking-band">Speaking Band</label>
+                <select id="calc-speaking-band" class="band-select mono"></select>
+              </div>
+            </div>
+            <button type="button" class="rubric-toggle-btn" id="speaking-rubric-toggle" aria-expanded="false">
+              <span>Estimate from 4 official Speaking criteria</span>
+              <span class="chevron">▾</span>
+            </button>
+            <div id="speaking-rubric-box" class="rubric-grid hidden">
+              <label>Fluency &amp; Coherence (FC)
+                <select id="sp-fc" class="sub-band-select mono"></select>
+              </label>
+              <label>Lexical Resource (LR)
+                <select id="sp-lr" class="sub-band-select mono"></select>
+              </label>
+              <label>Grammar Range &amp; Accuracy (GRA)
+                <select id="sp-gra" class="sub-band-select mono"></select>
+              </label>
+              <label>Pronunciation (P)
+                <select id="sp-p" class="sub-band-select mono"></select>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overall Result & History Column -->
+        <aside class="calc-result-col">
+          <div class="result-hero-card">
+            <span class="result-overline">Overall IELTS Band Score</span>
+            <div class="overall-score-ring">
+              <span id="calc-overall-display" class="overall-number mono">7.0</span>
+            </div>
+            <p id="calc-raw-average" class="raw-avg-text mono">Exact mean: 7.125 → Rounded to 7.0</p>
+            <div id="calc-cefr-badge" class="cefr-pill">CEFR C1 — Effective Operational Proficiency</div>
+            <p id="calc-target-feedback" class="target-advice">
+              You are 0.5 band away from your 7.5 target. Raising Writing from 6.5 to 7.0 lifts your mean to 7.25 (rounds up to 7.5!).
+            </p>
+            <button type="button" class="btn btn-primary full-width" id="save-score-log-btn">Save Mock Score to Log</button>
+          </div>
+
+          <div class="surface-card history-card">
+            <div class="history-head">
+              <h3>Saved Mock Score Log</h3>
+              <button type="button" class="text-link-btn" id="clear-score-log-btn">Clear</button>
+            </div>
+            <ul id="score-history-list" class="history-list"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 3. WRITING STUDIO PANEL ==================== -->
+    <section id="panel-writing" class="tab-panel" aria-labelledby="writing-heading">
+      <div class="panel-header">
+        <div>
+          <h1 id="writing-heading" class="panel-title">IELTS Writing Studio</h1>
+          <p class="panel-subtitle">Timed exam simulation with Band 8.5 blueprints, word target gauge, and academic linker tracking.</p>
+        </div>
+        <div class="segmented-control" role="group" aria-label="Writing Task Selector">
+          <button type="button" class="seg-btn writing-task-btn active" data-task="task2">Task 2 (40m • 250w)</button>
+          <button type="button" class="seg-btn writing-task-btn" data-task="task1">Task 1 (20m • 150w)</button>
+        </div>
+      </div>
+
+      <div class="writing-layout">
+        <!-- Left: Prompt & Blueprint -->
+        <div class="writing-prompt-col">
+          <div class="surface-card">
+            <div class="prompt-toolbar">
+              <label for="writing-prompt-select" class="sr-only">Choose Writing Prompt</label>
+              <select id="writing-prompt-select" class="select-input"></select>
+              <button type="button" class="btn btn-secondary btn-sm" id="random-prompt-btn" title="Pick another prompt">Shuffle</button>
+            </div>
+
+            <div class="chip-row">
+              <span id="writing-category-badge" class="chip chip-navy">Education</span>
+              <span id="writing-type-badge" class="chip chip-subtle">Discussion + Opinion</span>
+              <span id="writing-target-badge" class="chip chip-teal">Min 250 words</span>
+            </div>
+
+            <div id="writing-prompt-text" class="academic-serif-box"></div>
+
+            <button type="button" class="blueprint-toggle-btn" id="toggle-outline-btn" aria-expanded="false">
+              <span>Show Band 8.5 Paragraph Blueprint &amp; Key Collocations</span>
+              <span class="chevron">▾</span>
+            </button>
+
+            <div id="writing-outline-panel" class="blueprint-panel hidden">
+              <h4>Recommended 4-Paragraph Structure</h4>
+              <ol id="writing-outline-list" class="outline-list"></ol>
+              <h4>High-Scoring Topic Collocations (click to insert)</h4>
+              <div id="writing-collocations-chips" class="chip-row clickable-chips"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Timer, Editor & Analytics -->
+        <div class="writing-editor-col">
+          <div class="timer-strip surface-card">
+            <div class="timer-readout-group">
+              <span class="timer-caption">Exam Countdown</span>
+              <span id="writing-timer-display" class="timer-digits mono">40:00</span>
+            </div>
+            <div class="timer-btn-group">
+              <button type="button" class="btn btn-primary btn-sm" id="writing-timer-start">Start</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="writing-timer-pause">Pause</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="writing-timer-reset">Reset</button>
+            </div>
+          </div>
+
+          <div class="surface-card editor-card">
+            <label for="writing-editor" class="sr-only">Your IELTS Writing Response</label>
+            <textarea
+              id="writing-editor"
+              class="essay-textarea"
+              placeholder="Begin typing your IELTS response here. Aim for clear topic sentences, cohesive transitions, and precise lexical collocations..."
+              spellcheck="false"
+            ></textarea>
+
+            <div class="word-progress-track" aria-hidden="true">
+              <div id="writing-word-progress" class="word-progress-fill"></div>
+            </div>
+
+            <div class="editor-metrics-grid">
+              <div class="metric-box">
+                <span class="metric-label">Words</span>
+                <strong class="metric-val mono"><span id="writing-word-count">0</span> <small id="writing-min-label">/ 250</small></strong>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Paragraphs</span>
+                <strong id="writing-para-count" class="metric-val mono">0</strong>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Sentences</span>
+                <strong id="writing-sentence-count" class="metric-val mono">0</strong>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Cohesive Linkers</span>
+                <strong id="writing-linker-count" class="metric-val mono">0</strong>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Unique Lexis</span>
+                <strong id="writing-vocab-variety" class="metric-val mono">0%</strong>
+              </div>
+            </div>
+
+            <div id="writing-feedback-pills" class="feedback-box"></div>
+
+            <div class="editor-footer">
+              <span id="writing-autosave-status" class="autosave-note">Draft auto-saved locally</span>
+              <div class="editor-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="writing-clear-btn">Clear</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="writing-copy-btn">Copy Text</button>
+                <button type="button" class="btn btn-primary btn-sm" id="writing-download-btn">Export .txt</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SPEAKING SIMULATOR PANEL ==================== -->
+    <section id="panel-speaking" class="tab-panel" aria-labelledby="speaking-heading">
+      <div class="panel-header">
+        <div>
+          <h1 id="speaking-heading" class="panel-title">Speaking Simulator &amp; Cue Cards</h1>
+          <p class="panel-subtitle">Rehearse Part 1 interviews, Part 2 long-turn cue cards (1m prep + 2m talk), and Part 3 analytical discussions.</p>
+        </div>
+        <div class="segmented-control" role="group" aria-label="Speaking Part Filter">
+          <button type="button" class="seg-btn speaking-part-btn active" data-part="all">All Parts</button>
+          <button type="button" class="seg-btn speaking-part-btn" data-part="Part 1">Part 1</button>
+          <button type="button" class="seg-btn speaking-part-btn" data-part="Part 2">Part 2</button>
+          <button type="button" class="seg-btn speaking-part-btn" data-part="Part 3">Part 3</button>
+        </div>
+      </div>
+
+      <div class="speaking-layout">
+        <!-- Cue Card & Tips Column -->
+        <div class="speaking-card-col">
+          <div class="surface-card">
+            <div class="prompt-toolbar">
+              <label for="speaking-card-select" class="sr-only">Select Speaking Topic</label>
+              <select id="speaking-card-select" class="select-input"></select>
+              <button type="button" class="btn btn-secondary btn-sm" id="speaking-random-btn">Random Card</button>
+            </div>
+
+            <div class="cue-card-paper">
+              <div class="cue-meta-row">
+                <div class="chip-row">
+                  <span id="speaking-part-badge" class="chip chip-navy">Part 2</span>
+                  <span id="speaking-topic-badge" class="chip chip-subtle">Learning &amp; Skills</span>
+                  <span id="speaking-practiced-badge" class="chip chip-teal hidden">✓ Practiced</span>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="speaking-mark-practiced-btn">Mark Practiced</button>
+              </div>
+
+              <h2 id="speaking-card-title" class="cue-title"></h2>
+              <p class="cue-instruction">You should address:</p>
+              <ul id="speaking-prompts-list" class="cue-bullet-list"></ul>
+            </div>
+
+            <button type="button" class="blueprint-toggle-btn" id="sp-tips-toggle" aria-expanded="false">
+              <span>View Band 8+ Strategy, Idioms &amp; Part 3 Follow-Up Questions</span>
+              <span class="chevron">▾</span>
+            </button>
+
+            <div id="sp-tips-panel" class="blueprint-panel hidden">
+              <h4>Examiner Band 8+ Delivery Tips</h4>
+              <ul id="sp-tips-list" class="outline-list"></ul>
+              <h4>Part 3 Extension Questions</h4>
+              <ul id="sp-followup-list" class="outline-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timer Ring, Recorder & 1-Min Notes Column -->
+        <aside class="speaking-console-col">
+          <div class="surface-card timer-ring-card">
+            <div class="segmented-control full-width" role="group" aria-label="Speaking Timer Stage">
+              <button type="button" class="seg-btn active" id="sp-timer-prep-btn">1:00 Prep Time</button>
+              <button type="button" class="seg-btn" id="sp-timer-speak-btn">2:00 Long Turn</button>
+            </div>
+
+            <div class="ring-wrapper">
+              <svg class="progress-ring" width="168" height="168" viewBox="0 0 168 168">
+                <circle class="progress-ring-track" cx="84" cy="84" r="72" stroke-width="8" fill="transparent"></circle>
+                <circle id="sp-timer-ring-progress" class="progress-ring-bar" cx="84" cy="84" r="72" stroke-width="8" fill="transparent" stroke-dasharray="452.39" stroke-dashoffset="0"></circle>
+              </svg>
+              <div class="ring-center">
+                <span id="sp-timer-stage-label" class="ring-stage">PREPARE</span>
+                <strong id="sp-timer-display" class="ring-digits mono">01:00</strong>
+              </div>
+            </div>
+
+            <div class="ring-controls">
+              <button type="button" class="btn btn-primary" id="sp-timer-start">Start Timer</button>
+              <button type="button" class="btn btn-ghost" id="sp-timer-reset">Reset</button>
+            </div>
+
+            <label class="checkbox-row" for="sp-auto-transition-chk">
+              <input type="checkbox" id="sp-auto-transition-chk" checked />
+              <span>Auto-start 2:00 speaking timer right after 1:00 prep ends</span>
+            </label>
+
+            <hr class="divider" />
+
+            <!-- Optional Microphone Voice Self-Check -->
+            <div class="recorder-box">
+              <div class="recorder-header">
+                <span class="recorder-title">Self-Evaluation Voice Recorder</span>
+                <span id="sp-record-status" class="recorder-status">Ready</span>
+              </div>
+              <div class="recorder-btns">
+                <button type="button" class="btn btn-secondary btn-sm" id="sp-record-btn">● Record Voice</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="sp-stop-record-btn" disabled>■ Stop</button>
+              </div>
+              <audio id="sp-audio-player" class="audio-player hidden" controls></audio>
+            </div>
+          </div>
+
+          <div class="surface-card scratchpad-card">
+            <div class="scratchpad-head">
+              <h3>1-Minute Exam Scratchpad</h3>
+              <span class="skill-caption">Jot keywords only — avoid full sentences!</span>
+            </div>
+            <label for="sp-notes-input" class="sr-only">Speaking Cue Card Bullet Notes</label>
+            <textarea
+              id="sp-notes-input"
+              class="scratchpad-textarea"
+              placeholder="• Keyword / hook:&#10;• Turning point / challenge:&#10;• Band 8 idiom to use:&#10;• Final reflection:"
+            ></textarea>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 5. VOCABULARY DECK PANEL ==================== -->
+    <section id="panel-vocab" class="tab-panel" aria-labelledby="vocab-heading">
+      <div class="panel-header">
+        <div>
+          <h1 id="vocab-heading" class="panel-title">Band 8+ Academic Vocabulary &amp; Collocations</h1>
+          <p class="panel-subtitle">36 high-impact lexical items with IPA audio pronunciation, natural collocations, and active recall quiz.</p>
+        </div>
+        <div class="segmented-control" role="group" aria-label="Vocabulary Study Mode">
+          <button type="button" class="seg-btn active" id="vocab-mode-cards">3D Flashcards</button>
+          <button type="button" class="seg-btn" id="vocab-mode-quiz">4-Choice Quiz</button>
+        </div>
+      </div>
+
+      <!-- Filter Bar (Shared in Flashcard Mode) -->
+      <div id="vocab-toolbar" class="vocab-toolbar surface-card">
+        <div id="vocab-topic-filters" class="chip-row" role="group" aria-label="Filter vocabulary by IELTS topic"></div>
+        <div class="vocab-search-row">
+          <label for="vocab-search-input" class="sr-only">Search vocabulary</label>
+          <input type="search" id="vocab-search-input" class="text-input" placeholder="Search word, definition, or collocation..." />
+          <label for="vocab-status-filter" class="sr-only">Filter by mastery</label>
+          <select id="vocab-status-filter" class="select-input narrow-select">
+            <option value="all">All Cards (36)</option>
+            <option value="unmastered">To Review</option>
+            <option value="mastered">Mastered ✓</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Flashcard Mode -->
+      <div id="vocab-flashcard-view" class="flashcard-stage">
+        <div class="flashcard-meta-bar">
+          <span id="vocab-counter-label" class="mono">Card 1 of 36</span>
+          <span class="kbd-hint">Shortcuts: <kbd>Space</kbd> Flip • <kbd>←</kbd> <kbd>→</kbd> Navigate • <kbd>M</kbd> Master</span>
+        </div>
+
+        <div class="card-3d-scene">
+          <div id="vocab-card-3d" class="card-3d" tabindex="0" role="button" aria-label="Vocabulary flashcard. Press Space or click to flip.">
+            <!-- Front Face -->
+            <div class="card-face card-front">
+              <div class="card-face-top">
+                <div class="chip-row">
+                  <span id="vc-topic" class="chip chip-subtle">Environment</span>
+                  <span id="vc-band" class="chip chip-navy">Band 8.0</span>
+                </div>
+                <span id="vc-mastered-indicator" class="chip chip-teal hidden">✓ Mastered</span>
+              </div>
+              <div class="card-front-center">
+                <h2 id="vc-word" class="vc-main-word">Mitigate</h2>
+                <div class="vc-phonetic-row">
+                  <span id="vc-ipa" class="vc-ipa">/ˈmɪtɪɡeɪt/</span>
+                  <span class="dot-sep">•</span>
+                  <span id="vc-pos" class="vc-pos">Verb</span>
+                  <button type="button" class="mini-icon-btn" id="vc-speak-btn" title="Listen to pronunciation" aria-label="Listen to pronunciation">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="card-face-bottom">
+                <span class="flip-prompt">Click card or press Space to reveal meaning &amp; collocations ↻</span>
+              </div>
+            </div>
+
+            <!-- Back Face -->
+            <div class="card-face card-back">
+              <div class="card-face-top">
+                <strong id="vc-back-word" class="vc-back-title">Mitigate</strong>
+                <span class="flip-prompt">↻ Flip back</span>
+              </div>
+              <p id="vc-definition" class="vc-def-text"></p>
+              <blockquote id="vc-example" class="vc-example-box"></blockquote>
+              <div class="vc-lists-grid">
+                <div>
+                  <span class="vc-list-heading">IELTS Collocations</span>
+                  <div id="vc-collocations" class="chip-row"></div>
+                </div>
+                <div>
+                  <span class="vc-list-heading">Precise Synonyms</span>
+                  <div id="vc-synonyms" class="chip-row"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcard-controls">
+          <button type="button" class="btn btn-secondary" id="vc-prev-btn">← Previous</button>
+          <button type="button" class="btn btn-ghost" id="vc-flip-btn">Flip Card</button>
+          <button type="button" class="btn btn-teal" id="vc-master-btn">✓ Mark Mastered</button>
+          <button type="button" class="btn btn-ghost" id="vc-shuffle-btn">Shuffle</button>
+          <button type="button" class="btn btn-secondary" id="vc-next-btn">Next →</button>
+        </div>
+      </div>
+
+      <!-- 4-Choice Quiz Mode -->
+      <div id="vocab-quiz-view" class="quiz-stage surface-card hidden">
+        <div class="quiz-top-bar">
+          <span id="vq-score-badge" class="chip chip-navy mono">Score: 0 / 0</span>
+          <span id="vq-streak-badge" class="chip chip-teal mono">Streak: 0</span>
+        </div>
+        <div class="quiz-question-box">
+          <span class="eyebrow-badge">Select the matching Band 8+ Academic Term</span>
+          <h2 id="vq-question-prompt" class="quiz-def-title"></h2>
+          <p id="vq-example-clue" class="quiz-clue"></p>
+        </div>
+        <div id="vq-options-grid" class="quiz-options-grid"></div>
+        <div class="quiz-footer">
+          <p id="vq-feedback-text" class="quiz-feedback"></p>
+          <button type="button" class="btn btn-primary" id="vq-next-btn">Next Question →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. MINI READING PANEL ==================== -->
+    <section id="panel-reading" class="tab-panel" aria-labelledby="reading-heading">
+      <div class="panel-header">
+        <div>
+          <h1 id="reading-heading" class="panel-title">Academic Reading Mini-Test</h1>
+          <p class="panel-subtitle">Practice distinguishing FALSE from NOT GIVEN alongside passage-cited explanations.</p>
+        </div>
+        <div class="reading-controls-bar">
+          <div class="font-adjust-group" aria-label="Passage text size">
+            <button type="button" class="mini-icon-btn" id="reading-font-dec" title="Smaller text">A−</button>
+            <button type="button" class="mini-icon-btn" id="reading-font-inc" title="Larger text">A+</button>
+          </div>
+          <div class="reading-timer-pill">
+            <span id="reading-timer-display" class="mono">15:00</span>
+            <button type="button" class="btn btn-primary btn-xs" id="reading-timer-toggle">Start</button>
+            <button type="button" class="btn btn-ghost btn-xs" id="reading-timer-reset">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="reading-score-banner" class="score-banner hidden" role="status"></div>
+
+      <div class="reading-split-layout">
+        <!-- Left: Academic Passage -->
+        <article class="surface-card reading-passage-pane">
+          <span id="reading-passage-meta" class="eyebrow-badge">Academic Reading • Passage 1 Extract</span>
+          <h2 id="reading-passage-title" class="passage-headline"></h2>
+          <div id="reading-passage-body" class="passage-body"></div>
+        </article>
+
+        <!-- Right: Questions 1-6 -->
+        <div class="surface-card reading-questions-pane">
+          <div class="questions-pane-head">
+            <h3>Questions 1–6</h3>
+            <span class="skill-caption">Q1–3: TRUE / FALSE / NOT GIVEN • Q4–6: Multiple Choice</span>
+          </div>
+          <div id="reading-questions-list" class="questions-stack"></div>
+          <div class="questions-pane-footer">
+            <button type="button" class="btn btn-primary" id="reading-check-btn">Check Answers &amp; Explanations</button>
+            <button type="button" class="btn btn-ghost" id="reading-reset-btn">Clear Answers</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>BandNine — IELTS Study Hub</strong> • Built for distraction-free IELTS preparation. Progress is stored privately in your browser.</p>
+      <p class="footer-note">IELTS is a registered trademark of University of Cambridge ESOL, the British Council, and IDP Education Australia.</p>
+    </div>
+  </footer>
+
+  <!-- Non-intrusive Toast Notification -->
+  <div id="app-toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

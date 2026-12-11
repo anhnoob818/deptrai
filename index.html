@@ -917,9 +917,14 @@
           </select>
         </div>
 
-        <div id="custom-endpoint-wrap" class="hidden space-y-1.5">
-          <label for="input-custom-endpoint" class="block text-xs font-semibold uppercase tracking-wider t-muted">Custom Base URL (OpenAI-compatible)</label>
-          <input id="input-custom-endpoint" type="url" placeholder="https://openrouter.ai/api/v1/chat/completions" class="w-full rounded-xl border t-border t-card px-3.5 py-2.5 t-ink" />
+        <div id="custom-endpoint-wrap" class="hidden space-y-2">
+          <label for="input-custom-endpoint" class="block text-xs font-semibold uppercase tracking-wider t-muted">Custom Base URL (Tự động nối /chat/completions)</label>
+          <input id="input-custom-endpoint" type="url" placeholder="https://api.groq.com/openai/v1" class="w-full rounded-xl border t-border t-card px-3.5 py-2.5 t-ink" />
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <button type="button" data-ep="https://api.groq.com/openai/v1" data-md="openai/gpt-oss-120b" class="ep-preset px-2.5 py-1 rounded-full border t-border t-subtle t-ink font-medium">⚡ Groq</button>
+            <button type="button" data-ep="https://openrouter.ai/api/v1" data-md="deepseek/deepseek-chat" class="ep-preset px-2.5 py-1 rounded-full border t-border t-subtle t-ink font-medium">🌐 OpenRouter</button>
+            <button type="button" data-ep="https://api.deepseek.com/v1" data-md="deepseek-chat" class="ep-preset px-2.5 py-1 rounded-full border t-border t-subtle t-ink font-medium">🐋 DeepSeek</button>
+          </div>
         </div>
 
         <div class="space-y-1.5">
@@ -1300,6 +1305,30 @@
       function hasAiKey() { return Boolean(state.apiKey && state.apiKey.trim().length > 8); }
       function getActiveModel() { return state.customModel.trim() || state.model; }
 
+      function normalizeChatEndpoint(rawUrl) {
+        let u = (rawUrl || 'https://openrouter.ai/api/v1/chat/completions').trim().replace(/\/+$/, '');
+        if (!/\/chat\/completions$/i.test(u)) {
+          u = u + '/chat/completions';
+        }
+        return u;
+      }
+
+      function parseAiJsonText(rawText) {
+        let cleaned = String(rawText || '')
+          .replace(/<think>[\s\S]*?<\/think>/gi, '')
+          .replace(/^```(?:json)?\s*/i, '')
+          .replace(/```\s*$/i, '')
+          .trim();
+        try { return JSON.parse(cleaned); } catch (e) {
+          const first = cleaned.indexOf('{');
+          const last = cleaned.lastIndexOf('}');
+          if (first !== -1 && last > first) {
+            return JSON.parse(cleaned.slice(first, last + 1));
+          }
+          throw e;
+        }
+      }
+
       async function callAiJson(promptText) {
         const key = state.apiKey.trim();
         const model = getActiveModel();
@@ -1315,28 +1344,38 @@
               generationConfig: { responseMimeType: 'application/json', temperature: 0.6 }
             })
           });
-          if (!res.ok) throw new Error('Gemini HTTP ' + res.status);
+          if (!res.ok) {
+            let detail = 'Gemini HTTP ' + res.status;
+            try { const ej = await res.json(); if (ej.error && ej.error.message) detail = ej.error.message; } catch (e) {}
+            throw new Error(detail);
+          }
           const data = await res.json();
-          return JSON.parse(data.candidates[0].content.parts[0].text);
+          return parseAiJsonText(data.candidates[0].content.parts[0].text);
         }
 
         if (state.provider === 'openai' || state.provider === 'openrouter') {
           const url = state.provider === 'openai'
             ? 'https://api.openai.com/v1/chat/completions'
-            : (state.endpoint.trim() || 'https://openrouter.ai/api/v1/chat/completions');
+            : normalizeChatEndpoint(state.endpoint);
           const res = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
             body: JSON.stringify({
               model: model,
-              messages: [{ role: 'user', content: promptText + '\nChỉ trả về JSON hợp lệ.' }],
+              messages: [
+                { role: 'system', content: 'Bạn chỉ trả lời bằng một đối tượng JSON hợp lệ duy nhất, không thêm giải thích bên ngoài.' },
+                { role: 'user', content: promptText }
+              ],
               temperature: 0.6
             })
           });
-          if (!res.ok) throw new Error('API HTTP ' + res.status);
+          if (!res.ok) {
+            let detail = 'API HTTP ' + res.status;
+            try { const ej = await res.json(); if (ej.error && ej.error.message) detail = 'HTTP ' + res.status + ': ' + ej.error.message; } catch (e) {}
+            throw new Error(detail);
+          }
           const data = await res.json();
-          const raw = data.choices[0].message.content.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
-          return JSON.parse(raw);
+          return parseAiJsonText(data.choices[0].message.content);
         }
 
         if (state.provider === 'claude') {
@@ -1347,8 +1386,7 @@
           });
           if (!res.ok) throw new Error('Claude HTTP ' + res.status);
           const data = await res.json();
-          const raw = data.content[0].text.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
-          return JSON.parse(raw);
+          return parseAiJsonText(data.content[0].text);
         }
         throw new Error('Provider không hợp lệ');
       }
@@ -2633,6 +2671,13 @@
       $('btn-open-ai').addEventListener('click', openAiModal);
       $('btn-close-ai').addEventListener('click', function () { $('modal-ai').classList.add('hidden'); });
       $('select-ai-provider').addEventListener('change', function (e) { $('custom-endpoint-wrap').classList.toggle('hidden', e.target.value !== 'openrouter'); });
+      document.querySelectorAll('.ep-preset').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          $('input-custom-endpoint').value = btn.dataset.ep;
+          $('input-custom-model').value = btn.dataset.md;
+          showToast('Đã điền sẵn cấu hình ' + btn.textContent.trim());
+        });
+      });
       $('btn-save-api-key').addEventListener('click', function () {
         state.provider = $('select-ai-provider').value;
         state.endpoint = $('input-custom-endpoint').value.trim();
